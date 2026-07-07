@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZENITH 101</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body { background:#111; color:#fff; }
+
+nav {
+  position:fixed; width:100%; padding:15px 40px;
+  background:rgba(0,0,0,0.7); display:flex;
+  justify-content:space-between; z-index:1000;
+}
+
+nav h2 { color:#ffb347; }
+nav a { color:#fff; margin-left:20px; text-decoration:none; }
+
+.hero {
+  height:100vh;
+  background:url('hero.jpg') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+}
+
+.hero h1 {
+  font-size:50px;
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+}
+
+section { padding:80px 40px; text-align:center; }
+
+.menu-items {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:#222; padding:20px; border-radius:10px;
+  transition:0.3s; cursor:pointer;
+}
+
+.card:hover { transform:scale(1.05); }
+
+.card img { width:100%; border-radius:10px; }
+
+button {
+  padding:10px 20px;
+  background:#ffb347;
+  border:none; cursor:pointer;
+  margin-top:5px;
+}
+
+#cart {
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  background:#000;
+  padding:15px;
+  border-radius:10px;
+}
+
+#popup {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:#222;
+  padding:20px;
+  display:none;
+  border-radius:10px;
+}
+
+.review {
+  background:#222;
+  padding:20px;
+  border-radius:10px;
+  margin:10px;
+}
+
+form input, form textarea {
+  width:100%; margin:10px 0; padding:10px;
+  border:none; border-radius:5px;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+
+.gallery img { width:100%; border-radius:10px; }
+
+.fade-in { opacity:0; transform:translateY(20px); transition:1s; }
+.fade-in.show { opacity:1; transform:translateY(0); }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>🍽️ ZENITH 101</h2>
+  <div>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>
+    Welcome to <br> ZENITH 101 <br>
+    <small>“Taste That Feels Like Home”</small>
+  </h1>
+</div>
+
+<section id="about" class="fade-in">
+<h2>About Us</h2>
+<p>There are places you visit, and then there are places that stay with you long after you leave. Our story began not with a business plan, but with a simple idea — to create a space where food feels like a memory. A place where every dish carries a story, every aroma feels familiar, and every corner invites you to slow down. What started as a small dream turned into a kitchen full of passion. Inspired by family recipes, street-side flavors, and countless late-night conversations, we built this restaurant to be more than just a place to eat. It is a place to connect — with food, with people, and with moments that matter. Here, the spices are bold, the laughter is real, and the warmth is always waiting. Whether you walk in after a long day or arrive to celebrate something special, we want you to feel like you belong. Because for us, it has never been just about serving food. It has always been about serving an experience — one that feels like home, yet tastes like something new every time</p>
+</section>
+
+<section id="menu" class="fade-in">
+<h2>Our Menu</h2>
+
+<div class="menu-items">
+
+<div class="card" onclick="showPopup('Pasta','pasta.png',299)">
+<img src="pasta.png">
+<h3>NAMRATA'S SPECIAL PASTA</h3>
+<p>₹299 ⭐4.8</p>
+<button onclick="addToCart('Pasta',299)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Burger','burger.png',249)">
+<img src="burger.png">
+<h3>DIPTI'S SPECIAL BURGER</h3>
+<p>₹249 ⭐4.6</p>
+<button onclick="addToCart('Burger',249)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Dal Dhokdi','dal dhokdi.png',199)">
+<img src="dal dhokdi.png">
+<h3>DEVANG'S SPECIAL DAL DHOKDI</h3>
+<p>₹199 ⭐4.7</p>
+<button onclick="addToCart('Dal Dhokdi',199)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Sandwich','sandwich.png',179)">
+<img src="sandwich.png">
+<h3>HITEN'S SPECIAL SANDWICH</h3>
+<p>₹179 ⭐4.5</p>
+<button onclick="addToCart('Sandwich',179)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Noodles','noodles.png',229)">
+<img src="noodles.png">
+<h3>YASHVI'S SPECIAL NOODLES</h3>
+<p>₹229 ⭐4.6</p>
+<button onclick="addToCart('Noodles',229)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Pizza','pizza.png',349)">
+<img src="pizza.png">
+<h3>TAVISH'S SPECIAL PIZZA</h3>
+<p>₹349 ⭐4.9</p>
+<button onclick="addToCart('Pizza',349)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Sushi','sushi.png',399)">
+<img src="sushi.png">
+<h3>DIYA'S SPECIAL SUSHI</h3>
+<p>₹399 ⭐4.8</p>
+<button onclick="addToCart('Sushi',399)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Dosa','DOSA.png',149)">
+<img src="DOSA.png">
+<h3>HEMLATA'S SPECIAL DOSA</h3>
+<p>₹149 ⭐4.7</p>
+<button onclick="addToCart('Dosa',149)">Order Now</button>
+</div>
+
+<div class="card" onclick="showPopup('Khichdi','KHICHDI.png',129)">
+<img src="KHICHDI.png">
+<h3>BIPIN'S SPECIAL KHICHDI</h3>
+<p>₹129 ⭐4.6</p>
+<button onclick="addToCart('Khichdi',129)">Order Now</button>
+</div>
+
+</div>
+</section>
+
+<section id="gallery" class="fade-in">
+<h2>Gallery</h2>
+<div class="gallery">
+<img src="pasta.png">
+<img src="burger.png">
+<img src="pizza.png">
+<img src="sushi.png">
+<img src="noodles.png">
+<img src="sandwich.png">
+<img src="interior.png">
+<img src="exterior.png">
+<img src="indoor2.png">
+<img src="outdoor2.png">
+<img src="outdoor3.png">
+<img src="outdoor4.png">
+</div>
+</section>
+
+<section id="reviews" class="fade-in">
+<h2>Customer Reviews</h2>
+
+<input id="name" placeholder="Your Name">
+<select id="rating">
+<option>5</option><option>4</option><option>3</option>
+<option>2</option><option>1</option>
+</select>
+<input id="reviewText" placeholder="Write review">
+<button onclick="addReview()">Submit</button>
+
+<div id="reviewList"></div>
+</section>
+
+<section id="contact" class="fade-in">
+<h2>Contact</h2>
+<p>
+<a href="https://www.google.com/maps/search/?api=1&query=Zenith Tower+P.K. Road+Mulund-(West)+Mumbai-400080" target="_blank">
+📍 Find Us on Google Maps
+</a><br>
+📞 9619443114
+</p>
+</section>
+
+<div id="cart">
+<h4>Cart</h4>
+<ul id="cart-items"></ul>
+<p id="total-price"></p>
+<button onclick="sendToWhatsApp()">Order</button>
+</div>
+
+<div id="popup"></div>
+
+<footer>
+<p>© 2026 ZENITH 101</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+  let existing = cart.find(item => item.name === name);
+  if (existing) existing.qty += 1;
+  else cart.push({ name, price, qty: 1 });
+  updateCart();
+}
+
+function updateCart() {
+  let cartList = document.getElementById("cart-items");
+  let totalBox = document.getElementById("total-price");
+
+  cartList.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `
+      <div>
+        ${item.name} x${item.qty} - ₹${item.price * item.qty}
+        <button onclick="changeQty(${index}, -1)">-</button>
+        <button onclick="changeQty(${index}, 1)">+</button>
+      </div>
+    `;
+  });
+
+  totalBox.innerText = "Total: ₹" + total;
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function changeQty(index, change) {
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCart();
+}
+
+function sendToWhatsApp() {
+  let message = "Order:%0A";
+  let total = 0;
+
+  cart.forEach(item => {
+    message += `${item.name} x${item.qty} - ₹${item.price * item.qty}%0A`;
+    total += item.price * item.qty;
+  });
+
+  message += `%0ATotal: ₹${total}`;
+  let phone = "919619443114";
+  window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+}
+
+function showPopup(name,img,price){
+let p=document.getElementById("popup");
+p.innerHTML=`
+<h3>${name}</h3>
+<img src="${img}" width="200">
+<br><br>
+<button onclick="addToCart('${name}',${price})">Add</button>
+<button onclick="closePopup()">Close</button>
+`;
+p.style.display="block";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function addReview(){
+let n=document.getElementById("name").value;
+let r=document.getElementById("rating").value;
+let t=document.getElementById("reviewText").value;
+
+let div=document.createElement("div");
+div.className="review";
+div.innerHTML=`<b>${n}</b> ⭐${r}<br>${t}`;
+
+document.getElementById("reviewList").appendChild(div);
+localStorage.setItem("reviews",
+document.getElementById("reviewList").innerHTML);
+}
+
+window.onload=function(){
+updateCart();
+document.getElementById("reviewList").innerHTML=
+localStorage.getItem("reviews")||"";
+};
+
+const elements=document.querySelectorAll('.fade-in');
+window.addEventListener('scroll',()=>{
+elements.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+</script>
+
+</body>
+</html>
